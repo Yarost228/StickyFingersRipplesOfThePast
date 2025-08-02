@@ -3,11 +3,14 @@ package com.hk47bot.rotp_stfn.util;
 import com.hk47bot.rotp_stfn.RotpStickyFingersAddon;
 import com.hk47bot.rotp_stfn.block.StickyFingersZipperBlock;
 import com.hk47bot.rotp_stfn.block.StickyFingersZipperBlock2;
+
+import net.minecraft.block.BlockState;
 import net.minecraft.entity.Entity;
 import net.minecraft.state.Property;
 import net.minecraft.util.Direction;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockReader;
+import net.minecraft.world.IWorld;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -49,11 +52,18 @@ public class ZipperUtil {
         return pos.relative(direction1).relative(direction2);
     }
     public static boolean hasZippersAround(BlockPos pos, IBlockReader world){
-        for (Direction direction : Direction.values()){
-            if (world.getBlockState(pos.relative(direction)).getBlock() instanceof StickyFingersZipperBlock2
-                    && (world.getBlockState(pos.relative(direction)).getValue(StickyFingersZipperBlock2.INITIAL_FACING) == direction )
-                    && world.getBlockState(pos.relative(direction)).getValue(StickyFingersZipperBlock.OPEN)){
-                return true;
+        if (world instanceof IWorld) {
+            IWorld iworld = (IWorld) world;
+            for (Direction direction : Direction.values()){
+                BlockPos posRelative = pos.relative(direction);
+                if (!iworld.hasChunkAt(posRelative)) continue;
+                
+                BlockState blockState = world.getBlockState(posRelative);
+                if (blockState.getBlock() instanceof StickyFingersZipperBlock2
+                        && (blockState.getValue(StickyFingersZipperBlock2.INITIAL_FACING) == direction )
+                        && blockState.getValue(StickyFingersZipperBlock.OPEN)){
+                    return true;
+                }
             }
         }
         return false;
