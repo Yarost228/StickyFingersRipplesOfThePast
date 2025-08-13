@@ -1,8 +1,13 @@
 package com.hk47bot.rotp_stfn.mixin;
 
+import com.github.standobyte.jojo.power.impl.stand.IStandPower;
 import com.hk47bot.rotp_stfn.RotpStickyFingersAddon;
 import com.hk47bot.rotp_stfn.block.StickyFingersZipperBlock2;
+import com.hk47bot.rotp_stfn.init.InitStands;
 import net.minecraft.block.*;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.Direction;
 import net.minecraft.util.math.BlockPos;
@@ -13,6 +18,7 @@ import net.minecraft.world.storage.ServerWorldInfo;
 import net.minecraftforge.fml.server.ServerLifecycleHooks;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -53,10 +59,13 @@ public abstract class AbstractBlockStateMixin {
     @Inject(at = @At("HEAD"), method = "getCollisionShape(Lnet/minecraft/world/IBlockReader;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/util/math/shapes/ISelectionContext;)Lnet/minecraft/util/math/shapes/VoxelShape;", cancellable = true)
     private void phaseThroughBlocks(IBlockReader world, BlockPos pos, ISelectionContext context, CallbackInfoReturnable<VoxelShape> info) {
         VoxelShape blockShape = getBlock().getCollisionShape(this.asState(), world, pos, context);
+        if (world.getBlockState(pos).getBlock() == Blocks.BEDROCK){
+            info.setReturnValue(blockShape);
+        }
         try {
             if (!blockShape.isEmpty() && context instanceof EntitySelectionContext) {
+                VoxelShape shape = VoxelShapes.empty();
                 if (hasZippersAround(pos, world)){
-                    VoxelShape shape = VoxelShapes.empty();
                     BlockState upState = world.getBlockState(pos.above());
                     BlockState downState = world.getBlockState(pos.below());
                     BlockState northState = world.getBlockState(pos.north());
@@ -84,6 +93,19 @@ public abstract class AbstractBlockStateMixin {
                     }
                     info.setReturnValue(shape);
                 }
+                Entity entity = context.getEntity();
+                if (entity instanceof LivingEntity){
+                    LivingEntity livingEntity = (LivingEntity) entity;
+                    boolean isAbove = isAbove(entity, blockShape, pos, false);
+                    IStandPower.getStandPowerOptional(livingEntity).ifPresent(stand -> {
+                        if (stand.getHeldAction() == InitStands.STICKY_FINGERS_PASS_THROUGH_WALLS.get()
+                                && (!isAbove || entity.isShiftKeyDown() || (stand.getHeldActionTicks() <= 20 && !hasZippersAround(pos, world)))
+                                && world.getBlockState(pos).getBlock() != Blocks.BEDROCK
+                        ){
+                            info.setReturnValue(VoxelShapes.empty());
+                        }
+                    });
+                }
             }
         }
         catch (Exception e){
@@ -91,14 +113,15 @@ public abstract class AbstractBlockStateMixin {
             info.setReturnValue(blockShape);
         }
     }
+    @Unique
+    private boolean isAbove(Entity entity, VoxelShape shape, BlockPos pos, boolean defaultValue) {
+        return entity.getY() > (double)pos.getY() + shape.bounds().max(Direction.Axis.Y) - (entity.isOnGround() ? 8.05/16.0 : 0.0015);
+    }
 
     @Inject(at = @At("HEAD"), method = "isSuffocating", cancellable = true)
     private void cancelSuffocation(IBlockReader world, BlockPos pos, CallbackInfoReturnable<Boolean> cir){
         if (hasZippersAround(pos, world)){
             cir.setReturnValue(false);
-        }
-        else {
-            cir.cancel();
         }
     }
 }

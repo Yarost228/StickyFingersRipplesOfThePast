@@ -2,6 +2,7 @@ package com.hk47bot.rotp_stfn.client;
 
 import com.github.standobyte.jojo.client.ClientUtil;
 import com.github.standobyte.jojo.mrpresident.CocoJumboTurtleEntity;
+import com.github.standobyte.jojo.power.impl.stand.IStandPower;
 import com.hk47bot.rotp_stfn.RotpStickyFingersAddon;
 import com.hk47bot.rotp_stfn.capability.EntityZipperCapability;
 import com.hk47bot.rotp_stfn.capability.EntityZipperCapabilityProvider;
@@ -9,6 +10,7 @@ import com.hk47bot.rotp_stfn.client.render.renderer.tileentity.StickyFingersZipp
 import com.hk47bot.rotp_stfn.entity.bodypart.BodyPartEntity;
 import com.hk47bot.rotp_stfn.entity.bodypart.PlayerHeadEntity;
 import com.hk47bot.rotp_stfn.init.InitEntities;
+import com.hk47bot.rotp_stfn.init.InitStands;
 import com.hk47bot.rotp_stfn.network.AddonPackets;
 import com.hk47bot.rotp_stfn.network.HeadRespawnPacket;
 import com.hk47bot.rotp_stfn.util.ZipperUtil;
@@ -72,6 +74,9 @@ public class ClientEvents {
         if (ZipperUtil.hasZippersAround(event.getBlockPos(), mc.level)) {
             event.setCanceled(true);
             renderEndSky(event);
+        }
+        else if (IStandPower.getPlayerStandPower(mc.player).getHeldAction() == InitStands.STICKY_FINGERS_PASS_THROUGH_WALLS.get()){
+            event.setCanceled(true);
         }
     }
 

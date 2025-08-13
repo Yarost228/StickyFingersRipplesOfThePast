@@ -111,7 +111,7 @@ public class InitStands {
             () -> new StickyFingersRemoveZipper(new StandAction.Builder()));
 
     public static final RegistryObject<StandAction> STICKY_FINGERS_PLACE_ZIPPER = ACTIONS.register("sticky_fingers_place_zipper",
-            () -> new StickyFingersPlaceZipper(new StandAction.Builder()
+            () -> new StickyFingersPlaceZipper(new StandAction.Builder().holdType()
                     .standPose(StickyFingersPlaceZipper.STAND_POSE)));
 
     public static final RegistryObject<StandAction> STICKY_FINGERS_TOGGLE_ZIPPER = ACTIONS.register("sticky_fingers_toggle_zipper",
@@ -126,6 +126,9 @@ public class InitStands {
     public static final RegistryObject<StandAction> STICKY_FINGERS_ZIP_TARGET_WOUNDS = ACTIONS.register("sticky_fingers_zip_target_wounds",
             () -> new StickyFingersZipTargetWounds(new StandAction.Builder()
                     .shiftVariationOf(STICKY_FINGERS_ZIP_USER_WOUNDS)));
+
+    public static final RegistryObject<StandAction> STICKY_FINGERS_PASS_THROUGH_WALLS = ACTIONS.register("sticky_fingers_pass_through_walls",
+            () -> new StickyFingersPassThroughWalls(new StandAction.Builder().cooldown(200)));
 
     public static final EntityStandRegistryObject<EntityStandType<StandStats>, StandEntityType<StickyFingersEntity>> STAND_STICKY_FINGERS =
             new EntityStandRegistryObject<>("sticky_fingers",
@@ -143,7 +146,8 @@ public class InitStands {
                                     STICKY_FINGERS_GET_INTO_MOB.get(),
                                     STICKY_FINGERS_PLACE_ZIPPER.get(),
                                     STICKY_FINGERS_OPEN_STORAGE.get(),
-                                    STICKY_FINGERS_ZIP_USER_WOUNDS.get()
+                                    STICKY_FINGERS_ZIP_USER_WOUNDS.get(),
+                                    STICKY_FINGERS_PASS_THROUGH_WALLS.get()
                             )
                             .defaultStats(StandStats.class, new StandStats.Builder()
                                     .power(12.0, 14.0)

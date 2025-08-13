@@ -1,6 +1,9 @@
 package com.hk47bot.rotp_stfn.client;
 
+import com.github.standobyte.jojo.client.particle.BloodParticle;
+import com.github.standobyte.jojo.init.ModParticles;
 import com.hk47bot.rotp_stfn.RotpStickyFingersAddon;
+import com.hk47bot.rotp_stfn.client.render.particle.ZipperParticle;
 import com.hk47bot.rotp_stfn.client.render.renderer.bodypart.HumanoidArmRenderer;
 import com.hk47bot.rotp_stfn.client.render.renderer.bodypart.HumanoidHeadRenderer;
 import com.hk47bot.rotp_stfn.client.render.renderer.bodypart.HumanoidLegRenderer;
@@ -16,6 +19,7 @@ import net.minecraft.client.gui.ScreenManager;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.RenderTypeLookup;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.ParticleFactoryRegisterEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.client.registry.ClientRegistry;
 import net.minecraftforge.fml.client.registry.RenderingRegistry;
@@ -40,5 +44,10 @@ public class ClientInit {
         ClientRegistry.bindTileEntityRenderer(InitTileEntities.ZIPPER_TILE_ENTITY.get(), StickyFingersZipperBlockRenderer::new);
         RenderTypeLookup.setRenderLayer(InitBlocks.STICKY_FINGERS_ZIPPER.get(), RenderType.cutoutMipped());
         ClientEvents.init(mc);
+    }
+    @SubscribeEvent
+    public static void onMcConstructor(ParticleFactoryRegisterEvent event) {
+        Minecraft mc = Minecraft.getInstance();
+        mc.particleEngine.register(InitParticles.FLOOR_ZIPPER.get(), ZipperParticle.Factory::new);
     }
 }

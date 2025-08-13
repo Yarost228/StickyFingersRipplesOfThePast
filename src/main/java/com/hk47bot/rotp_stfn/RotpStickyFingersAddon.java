@@ -28,6 +28,7 @@ public class RotpStickyFingersAddon {
         InitStands.STAND_TYPES.register(modEventBus);
         InitTileEntities.TILE_ENTITIES.register(modEventBus);
         InitItems.ITEMS.register(modEventBus);
+        InitParticles.PARTICLES.register(modEventBus);
         modEventBus.addListener(this::preInit);
     }
     private void preInit(FMLCommonSetupEvent event) {
