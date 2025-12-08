@@ -36,8 +36,8 @@ public class StickyFingersZipperTileEntity extends TileEntity implements ITickab
     private final ZipperFace DOWN = new ZipperFace(Direction.DOWN);
     public ArrayList<ZipperFace> FACES = new ArrayList<>(Arrays.asList(DOWN, UP, NORTH, SOUTH, WEST, EAST));
     public int overlayTickCount = 0;
-    private int autoCloseTimer = 0;
-    private static final int AUTO_CLOSE_DELAY_TICKS = 3000;
+//    private int autoCloseTimer = 0;
+//    private static final int AUTO_CLOSE_DELAY_TICKS = 3000;
 
     private UUID ownerUUID;
     private static final int MAX_DISTANCE_SQUARED = 5 * 64; // 64 bla bla bla blocks
@@ -73,39 +73,44 @@ public class StickyFingersZipperTileEntity extends TileEntity implements ITickab
             return;
         }
 
-        BlockState state = this.getBlockState();
-        if (state.getValue(OPEN)) {
-            boolean shouldClose = false;
-
-            this.autoCloseTimer++;
-            if (this.autoCloseTimer >= AUTO_CLOSE_DELAY_TICKS) {
-                shouldClose = true;
-            }
-
-            if (this.ownerUUID != null) {
-                PlayerEntity owner = this.level.getPlayerByUUID(this.ownerUUID);
-                if (owner == null || owner.isDeadOrDying()) {
-                    this.getBlockState().getBlock().destroy(this.level, this.getBlockPos(), this.getBlockState());
-                }
-                else if (owner.distanceToSqr(this.worldPosition.getX() + 0.5, this.worldPosition.getY() + 0.5, this.worldPosition.getZ() + 0.5) > MAX_DISTANCE_SQUARED) {
-                    shouldClose = true;
-                }
-
-            }
-
-            if (shouldClose) {
-                this.level.setBlock(this.getBlockPos(), state.setValue(OPEN, false), 3);
-                BlockPos linkedPos = StickyFingersZipperBlock.getLinkedZipperBlockPos(state, this.getBlockPos(), this.level);
-                if (this.level.getBlockState(linkedPos).getBlock() instanceof StickyFingersZipperBlock){
-                    this.level.setBlock(linkedPos, this.level.getBlockState(linkedPos).setValue(OPEN, false), 3);
-                }
-                this.autoCloseTimer = 0;
-            }
-        } else {
-            if (this.autoCloseTimer > 0) {
-                this.autoCloseTimer = 0;
+        if (this.ownerUUID != null) {
+            PlayerEntity owner = this.level.getPlayerByUUID(this.ownerUUID);
+            if (owner == null || owner.isDeadOrDying() || owner.distanceToSqr(this.worldPosition.getX() + 0.5, this.worldPosition.getY() + 0.5, this.worldPosition.getZ() + 0.5) > MAX_DISTANCE_SQUARED) {
+                this.getBlockState().getBlock().destroy(this.level, this.getBlockPos(), this.getBlockState());
             }
         }
+//        if (state.getValue(OPEN)) {
+//            boolean shouldClose = false;
+//
+//            this.autoCloseTimer++;
+//            if (this.autoCloseTimer >= AUTO_CLOSE_DELAY_TICKS) {
+//                shouldClose = true;
+//            }
+//
+//            if (this.ownerUUID != null) {
+//                PlayerEntity owner = this.level.getPlayerByUUID(this.ownerUUID);
+//                if (owner == null || owner.isDeadOrDying() || owner.distanceToSqr(this.worldPosition.getX() + 0.5, this.worldPosition.getY() + 0.5, this.worldPosition.getZ() + 0.5) > MAX_DISTANCE_SQUARED) {
+//                    this.getBlockState().getBlock().destroy(this.level, this.getBlockPos(), this.getBlockState());
+//                }
+//                else if (owner.distanceToSqr(this.worldPosition.getX() + 0.5, this.worldPosition.getY() + 0.5, this.worldPosition.getZ() + 0.5) > MAX_DISTANCE_SQUARED) {
+//                    shouldClose = true;
+//                }
+//
+//            }
+//
+//            if (shouldClose) {
+//                this.level.setBlock(this.getBlockPos(), state.setValue(OPEN, false), 3);
+//                BlockPos linkedPos = StickyFingersZipperBlock.getLinkedZipperBlockPos(state, this.getBlockPos(), this.level);
+//                if (this.level.getBlockState(linkedPos).getBlock() instanceof StickyFingersZipperBlock){
+//                    this.level.setBlock(linkedPos, this.level.getBlockState(linkedPos).setValue(OPEN, false), 3);
+//                }
+//                this.autoCloseTimer = 0;
+//            }
+//        } else {
+//            if (this.autoCloseTimer > 0) {
+//                this.autoCloseTimer = 0;
+//            }
+//        }
     }
 
 //    private List<BlockPos> getNeighborZipperBlocksAndSelf(World world, BlockPos pos){
