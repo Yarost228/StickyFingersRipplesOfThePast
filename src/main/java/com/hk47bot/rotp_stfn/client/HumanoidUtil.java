@@ -1,7 +1,6 @@
 package com.hk47bot.rotp_stfn.client;
 
 import com.github.standobyte.jojo.util.general.MathUtil;
-import com.hk47bot.rotp_stfn.capability.EntityZipperCapability;
 import com.hk47bot.rotp_stfn.entity.bodypart.BodyPartEntity;
 import com.mojang.blaze3d.matrix.MatrixStack;
 import com.mojang.blaze3d.vertex.IVertexBuilder;
@@ -39,35 +38,35 @@ public class HumanoidUtil<T extends LivingEntity> {
 
     }
 
-    public static <E extends Entity> void renderLeash(BodyPartEntity p_229118_1_, float p_229118_2_, MatrixStack p_229118_3_, IRenderTypeBuffer p_229118_4_, E p_229118_5_) {
-        p_229118_3_.pushPose();
-        Vector3d vector3d = p_229118_5_.getRopeHoldPosition(p_229118_2_);
-        double d0 = (double) (MathHelper.lerp(p_229118_2_, p_229118_1_.yBodyRot, p_229118_1_.yBodyRotO) * ((float) Math.PI / 180F)) + (Math.PI / 2D);
-        Vector3d vector3d1 = p_229118_1_.getLeashOffset();
+    public static <E extends Entity> void renderLeash(BodyPartEntity bodyPart, float partialTick, MatrixStack matrixStack, IRenderTypeBuffer buffer, E ropeHolder) {
+        matrixStack.pushPose();
+        Vector3d vector3d = ropeHolder.getRopeHoldPosition(partialTick);
+        double d0 = (double) (MathHelper.lerp(partialTick, bodyPart.yBodyRot, bodyPart.yBodyRotO) * ((float) Math.PI / 180F)) + (Math.PI / 2D);
+        Vector3d vector3d1 = bodyPart.getLeashOffset().subtract(0, bodyPart.getEyeHeight() * 0.75F, 0);
         double d1 = Math.cos(d0) * vector3d1.z + Math.sin(d0) * vector3d1.x;
         double d2 = Math.sin(d0) * vector3d1.z - Math.cos(d0) * vector3d1.x;
-        double d3 = MathHelper.lerp(p_229118_2_, p_229118_1_.xo, p_229118_1_.getX()) + d1;
-        double d4 = MathHelper.lerp(p_229118_2_, p_229118_1_.yo, p_229118_1_.getY()) + vector3d1.y;
-        double d5 = MathHelper.lerp(p_229118_2_, p_229118_1_.zo, p_229118_1_.getZ()) + d2;
-        p_229118_3_.mulPose(Vector3f.XP.rotationDegrees(180));
-        p_229118_3_.translate(d1, vector3d1.y, d2);
+        double d3 = MathHelper.lerp(partialTick, bodyPart.xo, bodyPart.getX()) + d1;
+        double d4 = MathHelper.lerp(partialTick, bodyPart.yo, bodyPart.getY()) + vector3d1.y;
+        double d5 = MathHelper.lerp(partialTick, bodyPart.zo, bodyPart.getZ()) + d2;
+        matrixStack.mulPose(Vector3f.XP.rotationDegrees(180));
+        matrixStack.translate(d1, vector3d1.y, d2);
         float f = (float) (vector3d.x - d3);
         float f1 = (float) (vector3d.y - d4);
         float f2 = (float) (vector3d.z - d5);
-        IVertexBuilder ivertexbuilder = p_229118_4_.getBuffer(RenderType.leash());
-        Matrix4f matrix4f = p_229118_3_.last().pose();
+        IVertexBuilder ivertexbuilder = buffer.getBuffer(RenderType.leash());
+        Matrix4f matrix4f = matrixStack.last().pose();
         float f4 = MathHelper.fastInvSqrt(f * f + f2 * f2) * 0.025F / 2.0F;
         float f5 = f2 * f4;
         float f6 = f * f4;
-        BlockPos blockpos = new BlockPos(p_229118_1_.getEyePosition(p_229118_2_));
-        BlockPos blockpos1 = new BlockPos(p_229118_5_.getEyePosition(p_229118_2_));
-        int i = HumanoidUtil.getBlockLightLevel(p_229118_1_, blockpos);
-        int j = HumanoidUtil.getBlockLightLevel(p_229118_5_, blockpos1);
-        int k = p_229118_1_.level.getBrightness(LightType.SKY, blockpos);
-        int l = p_229118_1_.level.getBrightness(LightType.SKY, blockpos1);
+        BlockPos blockpos = new BlockPos(bodyPart.getEyePosition(partialTick));
+        BlockPos blockpos1 = new BlockPos(ropeHolder.getEyePosition(partialTick));
+        int i = HumanoidUtil.getBlockLightLevel(bodyPart, blockpos);
+        int j = HumanoidUtil.getBlockLightLevel(ropeHolder, blockpos1);
+        int k = bodyPart.level.getBrightness(LightType.SKY, blockpos);
+        int l = bodyPart.level.getBrightness(LightType.SKY, blockpos1);
         renderSide(ivertexbuilder, matrix4f, f, f1, f2, i, j, k, l, 0.025F, 0.025F, f5, f6);
         renderSide(ivertexbuilder, matrix4f, f, f1, f2, i, j, k, l, 0.025F, 0.025F, f5, f6);
-        p_229118_3_.popPose();
+        matrixStack.popPose();
     }
 
     public static int getBlockLightLevel(Entity p_225624_1_, BlockPos p_225624_2_) {
