@@ -4,6 +4,7 @@ import com.github.standobyte.jojo.entity.stand.StandEntity;
 import com.github.standobyte.jojo.init.ModSounds;
 import com.github.standobyte.jojo.power.impl.stand.IStandPower;
 import com.github.standobyte.jojo.util.mod.JojoModUtil;
+import com.hk47bot.rotp_stfn.block.StickyFingersZipperBlock;
 import com.hk47bot.rotp_stfn.init.InitEntities;
 import com.hk47bot.rotp_stfn.init.InitStands;
 import com.github.standobyte.jojo.entity.damaging.projectile.ownerbound.OwnerBoundProjectileEntity;
@@ -41,7 +42,7 @@ public class ExtendedPunchEntity extends OwnerBoundProjectileEntity {
     }
     @Override
     protected void afterBlockHit(BlockRayTraceResult blockRayTraceResult, boolean blockDestroyed) {
-        setIsRetracting(true);
+        if (!(level.getBlockState(blockRayTraceResult.getBlockPos()).getBlock() instanceof StickyFingersZipperBlock)) setIsRetracting(true);
     }
     @Override
     protected void afterEntityHit(EntityRayTraceResult entityRayTraceResult, boolean entityHurt) {
