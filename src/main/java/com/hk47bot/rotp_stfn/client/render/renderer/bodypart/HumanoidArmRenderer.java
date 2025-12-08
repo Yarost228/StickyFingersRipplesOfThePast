@@ -47,7 +47,7 @@ public class HumanoidArmRenderer extends SimpleEntityRenderer<UnzippedArmEntity,
                 }
                 Entity leashHolder = entity.getLeashHolder();
                 if (leashHolder != null){
-                    HumanoidUtil.renderLeash(entity, packedLight, matrixStack, buffer, leashHolder);
+                    HumanoidUtil.renderLeash(entity, partialTick, matrixStack, buffer, leashHolder);
                 }
             }
         }
