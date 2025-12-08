@@ -48,6 +48,13 @@ public class UnzippedHeadEntity extends BodyPartEntity {
     }
 
     @Override
+    public void remove() {
+        super.remove();
+        if (this.getOwner() == ClientUtil.getClientPlayer()){
+            ClientUtil.setCameraEntityPreventShaderSwitch(this.getOwner());
+        }
+    }
+    @Override
     public void tick() {
         super.tick();
         if (owner.getEntity(level) != null){
