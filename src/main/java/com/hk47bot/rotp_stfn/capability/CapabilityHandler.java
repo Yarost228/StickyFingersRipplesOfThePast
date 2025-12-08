@@ -1,8 +1,10 @@
 package com.hk47bot.rotp_stfn.capability;
 
+import com.github.standobyte.jojo.capability.entity.PlayerUtilCapProvider;
 import com.hk47bot.rotp_stfn.RotpStickyFingersAddon;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.World;
@@ -53,13 +55,30 @@ public class CapabilityHandler {
     }
 
     @SubscribeEvent
+    public static void onPlayerClone(PlayerEvent.Clone event) {
+        PlayerEntity original = event.getOriginal();
+        PlayerEntity player = event.getPlayer();
+        original.getCapability(EntityZipperCapabilityProvider.CAPABILITY).ifPresent(oldCap -> {
+            player.getCapability(EntityZipperCapabilityProvider.CAPABILITY).ifPresent(newCap -> {
+                newCap.onClone(oldCap);
+            });
+        });
+    }
+
+    @SubscribeEvent
     public static void onPlayerChangedDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
         syncAttachedData(event.getPlayer());
+        if (!event.getPlayer().level.isClientSide()){
+            event.getPlayer().level.getCapability(ZipperWorldCapProvider.CAPABILITY).ifPresent(cap -> cap.syncHumanoids((ServerPlayerEntity) event.getPlayer()));
+        }
     }
 
     @SubscribeEvent
     public static void onPlayerRespawn(PlayerEvent.PlayerRespawnEvent event) {
         syncAttachedData(event.getPlayer());
+        if (!event.getPlayer().level.isClientSide()){
+            event.getPlayer().level.getCapability(ZipperWorldCapProvider.CAPABILITY).ifPresent(cap -> cap.syncHumanoids((ServerPlayerEntity) event.getPlayer()));
+        }
     }
 
     private static void syncAttachedData(LivingEntity entity) {

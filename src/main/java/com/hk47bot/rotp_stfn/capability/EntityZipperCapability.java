@@ -1,5 +1,6 @@
 package com.hk47bot.rotp_stfn.capability;
 
+import com.github.standobyte.jojo.capability.entity.PlayerUtilCap;
 import com.github.standobyte.jojo.init.ModStatusEffects;
 import com.github.standobyte.jojo.power.impl.stand.IStandPower;
 import com.hk47bot.rotp_stfn.entity.bodypart.BodyPartEntity;
@@ -26,6 +27,7 @@ import net.minecraft.potion.Effects;
 import net.minecraft.util.Hand;
 import net.minecraft.util.HandSide;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.GameRules;
 import net.minecraft.world.server.ServerWorld;
 
 import java.util.UUID;
@@ -141,6 +143,7 @@ public class EntityZipperCapability {
 
     public EntityZipperStorage getOrCreateZipperStorage(Entity target){
         if (storage == null){
+            System.out.println("created storage");
             this.setStorage(new EntityZipperStorage(target.getDisplayName(), target.getUUID()));
         }
         return storage;
@@ -161,10 +164,14 @@ public class EntityZipperCapability {
         }
     }
 
+    private boolean shouldKeepStorage(){
+        return entity instanceof PlayerEntity && entity.level.getGameRules().getBoolean(GameRules.RULE_KEEPINVENTORY);
+    }
+
     public void tick(){
         if (!entity.level.isClientSide()){
             tickArms();
-            if (!entity.isAlive() && storage != null){
+            if (!entity.isAlive() && storage != null && !shouldKeepStorage()){
                 InventoryHelper.dropContents(entity.level, entity, storage);
             }
         }
@@ -182,6 +189,12 @@ public class EntityZipperCapability {
             if (!(entity instanceof PlayerEntity)) {
                 entity.setPose(Pose.SWIMMING);
             }
+            else {
+                PlayerEntity player = (PlayerEntity) entity;
+                if (player.getForcedPose() == null){
+                    player.setForcedPose(Pose.SWIMMING);
+                }
+            }
             entity.addEffect(new EffectInstance(Effects.MOVEMENT_SLOWDOWN, 2, 10, false, false, false));
             entity.setDeltaMovement(entity.getDeltaMovement().x, entity.getDeltaMovement().y > 0 ? entity.getDeltaMovement().y / 2 : entity.getDeltaMovement().y, entity.getDeltaMovement().z);
             if (noArms()) {
@@ -195,11 +208,18 @@ public class EntityZipperCapability {
             if (entity instanceof PlayerEntity) {
                 PlayerEntity player = (PlayerEntity) entity;
                 player.abilities.flying = false;
+                player.setForcedPose(null);
             }
             entity.addEffect(new EffectInstance(Effects.MOVEMENT_SLOWDOWN, 10, 10, false, false, false));
 
             checkBodyPartEntity(leftLegId, () -> setLeftLegId(null));
             checkBodyPartEntity(rightLegId, () -> setRightLegId(null));
+        }
+        else {
+            if (entity instanceof PlayerEntity) {
+                PlayerEntity player = (PlayerEntity) entity;
+                player.setForcedPose(null);
+            }
         }
     }
 
@@ -276,6 +296,10 @@ public class EntityZipperCapability {
         if (serverLevel.getEntity(id) == null) {
             trouble.run();
         }
+    }
+
+    public void onClone(EntityZipperCapability old) {
+        this.storage = old.storage;
     }
 
     public CompoundNBT toNBT() {
