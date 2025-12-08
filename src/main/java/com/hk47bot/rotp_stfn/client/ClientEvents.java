@@ -154,11 +154,11 @@ public class ClientEvents {
                     if (arms != null){
                         arms.visible = !zipperCap.get().noArms();
                     }
-                    head.visible = zipperCap.get().isHasHead();
-                    leftArm.visible = !zipperCap.get().isLeftArmBlocked();
-                    rightArm.visible = !zipperCap.get().isRightArmBlocked();
-                    leftLeg.visible = !zipperCap.get().isLeftLegBlocked();
-                    rightLeg.visible = !zipperCap.get().isRightLegBlocked();
+                    head.visible &= zipperCap.get().isHasHead();
+                    leftArm.visible &= !zipperCap.get().isLeftArmBlocked();
+                    rightArm.visible &= !zipperCap.get().isRightArmBlocked();
+                    leftLeg.visible &= !zipperCap.get().isLeftLegBlocked();
+                    rightLeg.visible &= !zipperCap.get().isRightLegBlocked();
                     if (zipperCap.get().noLegs()){
                         body.y = 6F;
                     }

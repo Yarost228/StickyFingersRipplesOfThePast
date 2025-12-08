@@ -90,7 +90,7 @@ public abstract class BipedModelMixin<T extends LivingEntity> {
     @Unique
     private void setLayerVisibility(ModelRenderer part, boolean visible) {
         if (part != null) {
-            part.visible = visible;
+//            part.visible = visible;
             part.children.forEach(child -> child.visible = visible);
             rotp_stfn_layerMap.forEach((base, list) -> {
                 if (base.equals(part)) {
