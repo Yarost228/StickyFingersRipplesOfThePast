@@ -1,0 +1,38 @@
+{
+  "entity.rotp_stfn.sticky_fingers": "Sticky Fingers",
+  "stand.rotp_stfn.sticky_fingers": "Sticky Fingers",
+
+  "action.rotp_stfn.sticky_fingers_punch": "Soco",
+  "action.rotp_stfn.sticky_fingers_barrage": "Barragem",
+  "action.rotp_stfn.sticky_fingers_heavy_punch": "Soco Pesado",
+
+  "action.rotp_stfn.sticky_fingers_unzip_punch": "Soco De Zíper",
+  "action.rotp_stfn.sticky_fingers_unzip_head": "Abrir Zíper na Cabeça",
+  "action.rotp_stfn.sticky_fingers_unzip_arm": "Abrir Zíper no Braço",
+  "action.rotp_stfn.sticky_fingers_unzip_leg": "Abrir Zíper na Perna",
+
+  "action.rotp_stfn.sticky_fingers_extended_punch": "Soco Estendido",
+
+  "action.rotp_stfn.sticky_fingers_block": "Bloquear",
+  "action.rotp_stfn.sticky_fingers_hide_in_mob": "Esconder-se em um Mob",
+  "action.rotp_stfn.sticky_fingers_open_storage": "Abrir Armazenamento",
+  "action.rotp_stfn.sticky_fingers_open_inner_storage": "Abrir Armazenamento Interno",
+  "action.rotp_stfn.sticky_fingers_remove_zipper": "Remover Zíper",
+  "action.rotp_stfn.sticky_fingers_place_zipper": "Colocar Zíper",
+  "action.rotp_stfn.sticky_fingers_toggle_zipper": "Alternar Zíper",
+  "action.rotp_stfn.sticky_fingers_zip_user_wounds": "Zíper nos Ferimentos do Usuário",
+  "action.rotp_stfn.sticky_fingers_zip_target_wounds": "Zíper nos Ferimentos do Alvo",
+
+  "effect.rotp_stfn.zip_wounds": "Zíper em Ferimentos",
+  "effect.rotp_stfn.zipper": "Zíper",
+
+  "rotp_stfn.message.cant_pickup.no_arm": "Você não pode pegar isso sem um braço para segurar!",
+  "body_part.hint.release": "Pressione %s para largar %s",
+  "body_part.carry.offhand": "Você precisa liberar sua outra mão para carregar %s",
+  "entity.rotp_stfn.player_head": "Cabeça Com Zíper aberto",
+  "entity.rotp_stfn.player_arm": "Braço Com Zíper aberto",
+  "entity.rotp_stfn.player_leg": "Perna Com Zíper aberto",
+  "entity.rotp_stfn.stfn_extended_punch": "Sticky Fingers Soco Estendido",
+  "block.rotp_stfn.sticky_fingers_zipper": "Zíper",
+  "action.rotp_stfn.sticky_fingers_climb_zipper": "Subir a Zíper"
+}

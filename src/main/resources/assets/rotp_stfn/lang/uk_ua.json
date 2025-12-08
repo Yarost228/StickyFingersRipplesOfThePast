@@ -1,0 +1,39 @@
+{
+  "entity.rotp_stfn.sticky_fingers": "Sticky Fingers",
+  "stand.rotp_stfn.sticky_fingers": "Sticky Fingers",
+
+  "block.rotp_stfn.sticky_fingers_zipper": "Блискавка",
+
+  "action.rotp_stfn.sticky_fingers_punch": "Удар",
+  "action.rotp_stfn.sticky_fingers_barrage": "Серія Ударів",
+  "action.rotp_stfn.sticky_fingers_heavy_punch": "Важкий Удар",
+
+  "action.rotp_stfn.sticky_fingers_unzip_punch": "Відстібуючий Удар",
+  "action.rotp_stfn.sticky_fingers_unzip_head": "Відстібнути Голову",
+  "action.rotp_stfn.sticky_fingers_unzip_arm": "Відстібнути Руку",
+  "action.rotp_stfn.sticky_fingers_unzip_leg": "Відстібнути Ногу",
+
+  "action.rotp_stfn.sticky_fingers_extended_punch": "Дальня Атака",
+
+  "action.rotp_stfn.sticky_fingers_block": "Блок",
+  "action.rotp_stfn.sticky_fingers_hide_in_mob": "Сховатися у Істоті",
+  "action.rotp_stfn.sticky_fingers_open_storage": "Відкрити Сховище",
+  "action.rotp_stfn.sticky_fingers_open_inner_storage": "Відкрити Внутрішнє Сховище",
+  "action.rotp_stfn.sticky_fingers_remove_zipper": "Прибрати Блискавку",
+  "action.rotp_stfn.sticky_fingers_place_zipper": "Розмістити Блискавку",
+  "action.rotp_stfn.sticky_fingers_toggle_zipper": "Відімкнути Блискавку",
+  "action.rotp_stfn.sticky_fingers_climb_zipper": "Лізти по Блискавці",
+  "action.rotp_stfn.sticky_fingers_zip_user_wounds": "Застібнути Рани Володаря",
+  "action.rotp_stfn.sticky_fingers_zip_target_wounds": "Застібнути Рани Цілі",
+
+  "effect.rotp_stfn.zip_wounds": "Застібнути Рани",
+  "effect.rotp_stfn.zipper": "Розстібнутий",
+
+  "rotp_stfn.message.cant_pickup.no_arm": "Ви не можете підняти це без руки щоб тримати це!",
+  "body_part.hint.release": "Натисність %s щоб покласти %s на землю",
+  "body_part.carry.offhand": "Ви маєте звільнити свою другорядну руку щоб нести %s",
+  "entity.rotp_stfn.player_head": "Відстібнута Голова",
+  "entity.rotp_stfn.player_arm": "Відстібнута Рука",
+  "entity.rotp_stfn.player_leg": "Відстібнута Нога",
+  "entity.rotp_stfn.stfn_extended_punch": "Дальня Атака Sticky Fingers"
+}
