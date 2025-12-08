@@ -8,6 +8,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.shapes.ISelectionContext;
 import net.minecraft.util.math.shapes.VoxelShapes;
 import net.minecraft.world.IBlockReader;
+import net.minecraft.world.World;
 
 import java.util.Arrays;
 import java.util.List;
@@ -48,6 +49,7 @@ public class ZipperUtil {
     }
     public static boolean hasZippersAround(BlockPos pos, IBlockReader world){
         for (Direction direction : Direction.values()){
+            if (world instanceof World && !((World) world).hasChunkAt(pos.relative(direction))) return false;
             if (world.getBlockState(pos.relative(direction)).getBlock() instanceof StickyFingersZipperBlock
                     && (world.getBlockState(pos.relative(direction)).getValue(StickyFingersZipperBlock.INITIAL_FACING) == direction)
                     && world.getBlockState(pos.relative(direction)).getValue(StickyFingersZipperBlock.OPEN)
