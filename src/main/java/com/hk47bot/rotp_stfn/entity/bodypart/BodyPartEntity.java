@@ -32,6 +32,7 @@ import net.minecraft.pathfinding.FlyingPathNavigator;
 import net.minecraft.pathfinding.GroundPathNavigator;
 import net.minecraft.pathfinding.PathNavigator;
 import net.minecraft.pathfinding.PathNodeType;
+import net.minecraft.potion.EffectInstance;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.ITag;
 import net.minecraft.util.*;
@@ -349,6 +350,21 @@ public class BodyPartEntity extends CreatureEntity implements IEntityAdditionalS
             return ownerEntity.hurt(source, amount);
         }
         return super.hurt(source, amount);
+    }
+
+    @Override
+    public boolean canBeAffected(EffectInstance effectInstance) {
+        if (getOwner() != null){
+            return getOwner().canBeAffected(effectInstance);
+        }
+        return super.canBeAffected(effectInstance);
+    }
+
+    public boolean isInvertedHealAndHarm() {
+        if (getOwner() != null){
+            return getOwner().isInvertedHealAndHarm();
+        }
+        return super.isInvertedHealAndHarm();
     }
 
     @Override
