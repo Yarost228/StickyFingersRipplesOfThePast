@@ -157,7 +157,7 @@ public class InitStands {
                             .defaultStats(StandStats.class, new StandStats.Builder()
                                     .power(12.0, 14.0)
                                     .speed(11.0, 14.0)
-                                    .range(2.0, 2.0)
+                                    .range(2.0, 10.0)
                                     .durability(7.0, 7.0)
                                     .precision(8.0, 10.0)
                                     .randomWeight(2)
