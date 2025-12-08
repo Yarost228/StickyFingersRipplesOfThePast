@@ -12,6 +12,7 @@ import com.github.standobyte.jojo.util.mod.IPlayerPossess;
 import com.hk47bot.rotp_stfn.RotpStickyFingersAddon;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.Pose;
 import net.minecraft.entity.monster.IMob;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.common.Mod;
@@ -26,6 +27,10 @@ public class StickyFingersGetInsideMob extends StandAction {
         return TargetRequirement.ENTITY;
     }
 
+    private float calculateVolume(float width, float height){
+        return height*width*width;
+    }
+
     @Override
     protected ActionConditionResult checkTarget(ActionTarget target, LivingEntity user, IStandPower power) {
         Entity targetEntity = target.getEntity();
@@ -33,8 +38,9 @@ public class StickyFingersGetInsideMob extends StandAction {
         if (targetEntity instanceof StandEntity || !(targetEntity instanceof LivingEntity)) {
             return ActionConditionResult.NEGATIVE;
         }
-
-        boolean checkboxes = targetEntity.getBbWidth() >= user.getBbWidth() && targetEntity.getBbHeight() >= user.getBbHeight() * 0.9F;
+        float targetVolume = calculateVolume(targetEntity.getDimensions(Pose.STANDING).width, targetEntity.getDimensions(Pose.STANDING).height);
+        float userVolume = calculateVolume(user.getDimensions(Pose.STANDING).width, user.getDimensions(Pose.STANDING).height * 0.9f);
+        boolean checkboxes = targetVolume <= userVolume;
 
         if (checkboxes) {
             return ActionConditionResult.POSITIVE;
