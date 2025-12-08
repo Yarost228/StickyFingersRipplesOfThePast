@@ -42,7 +42,7 @@ public class ExtendedPunchEntity extends OwnerBoundProjectileEntity {
     }
     @Override
     protected void afterBlockHit(BlockRayTraceResult blockRayTraceResult, boolean blockDestroyed) {
-        if (!(level.getBlockState(blockRayTraceResult.getBlockPos()).getBlock() instanceof StickyFingersZipperBlock)) setIsRetracting(true);
+        if (!(level.getBlockState(blockRayTraceResult.getBlockPos()).getBlock() instanceof StickyFingersZipperBlock && level.getBlockState(blockRayTraceResult.getBlockPos()).getValue(StickyFingersZipperBlock.OPEN))) setIsRetracting(true);
     }
     @Override
     protected void afterEntityHit(EntityRayTraceResult entityRayTraceResult, boolean entityHurt) {
