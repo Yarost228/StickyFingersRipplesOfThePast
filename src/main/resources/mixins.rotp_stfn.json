@@ -8,9 +8,11 @@
     "AbstractBlockStateMixin",
     "CDHealMixin",
     "EntityMixin",
+    "GoldExperienceHealMixin",
     "HandMixin",
     "OwnerBoundProjectileEntityMixin",
     "PlayerEntityMixin",
+    "PrevBlockInfoMixin",
     "ServerPlayNetHandlerMixin",
     "StandTypeMixin",
     "StandUtilMixin",
@@ -22,8 +24,8 @@
     "client.ClientPlayerMixin",
     "client.GameRendererMixin",
     "client.IllagerModelMixin",
-    "client.ModelRendererMixin",
-    "client.LivingRendererInvoker"
+    "client.LivingRendererInvoker",
+    "client.ModelRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1
