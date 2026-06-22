@@ -261,7 +261,7 @@ public class BodyPartEntity extends CreatureEntity implements IEntityAdditionalS
         LivingEntity carrier = getCarrier();
         if (carrier != null) {
             boolean hasArmToPickup = carrier.getCapability(EntityZipperCapabilityProvider.CAPABILITY).map(cap -> {
-                HandSide offHandSide = carrier.getMainArm().getOpposite();
+                HandSide offHandSide = MCUtil.getOppositeSide(carrier.getMainArm());
                 if (offHandSide == HandSide.LEFT) {
                     return !cap.isLeftArmBlocked();
                 } else {
@@ -286,7 +286,7 @@ public class BodyPartEntity extends CreatureEntity implements IEntityAdditionalS
         if (pHand == Hand.MAIN_HAND && !player.isShiftKeyDown() && !this.isPassenger() && !(heldItem.getItem() instanceof ShootableItem)) {
 
             boolean hasArmToPickup = player.getCapability(EntityZipperCapabilityProvider.CAPABILITY).map(cap -> {
-                HandSide offHandSide = player.getMainArm().getOpposite();
+                HandSide offHandSide = MCUtil.getOppositeSide(player.getMainArm());
                 if (offHandSide == HandSide.LEFT) {
                     return !cap.isLeftArmBlocked();
                 } else {

@@ -2,6 +2,7 @@ package com.hk47bot.rotp_stfn.client;
 
 import com.github.standobyte.jojo.client.ClientUtil;
 import com.github.standobyte.jojo.mrpresident.CocoJumboTurtleEntity;
+import com.github.standobyte.jojo.util.mc.MCUtil;
 import com.hk47bot.rotp_stfn.RotpStickyFingersAddon;
 import com.hk47bot.rotp_stfn.capability.EntityZipperCapability;
 import com.hk47bot.rotp_stfn.capability.EntityZipperCapabilityProvider;
@@ -295,7 +296,7 @@ public class ClientEvents {
                     LivingEntity entityToRender = (LivingEntity) passenger;
 
                     MatrixStack matrixStack = event.getMatrixStack();
-                    HandSide offHand = mc.player.getMainArm().getOpposite();
+                    HandSide offHand = MCUtil.getOppositeSide(mc.player.getMainArm());
                     int screenHeight = event.getWindow().getGuiScaledHeight();
                     int halfWidth = event.getWindow().getGuiScaledWidth() / 2;
                     IngameGui gui = mc.gui;
