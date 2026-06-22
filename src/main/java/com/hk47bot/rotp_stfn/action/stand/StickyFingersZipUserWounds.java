@@ -19,7 +19,7 @@ public class StickyFingersZipUserWounds extends StandAction {
     @Override
     protected void perform(World world, LivingEntity user, IStandPower power, ActionTarget target) {
         user.addEffect(new EffectInstance(InitEffects.ZIP_WOUNDS.get(), 1200, 0, false, false, true));
-        if (ClientUtil.canHearStands()) {
+        if (world.isClientSide() && ClientUtil.canHearStands()) {
             world.playLocalSound(user.getX(), user.getY(0.5), user.getZ(), InitSounds.ZIPPER_CLOSE.get(),
                     SoundCategory.PLAYERS, 1.0F, 1.0F, false);
         }
