@@ -79,9 +79,12 @@ public class StickyFingersClimbZipper extends StandAction {
     }
 
     public static boolean travelOnZipper(PlayerEntity player, Vector3d inputVec){
-        EntityZipperCapability zipperCap = player.getCapability(EntityZipperCapabilityProvider.CAPABILITY).resolve().get();
         boolean isZipperClimbing = player.getCapability(EntityZipperCapabilityProvider.CAPABILITY).map(EntityZipperCapability::isWallClimbing).orElse(false);
         if (isZipperClimbing){
+            EntityZipperCapability zipperCap = player.getCapability(EntityZipperCapabilityProvider.CAPABILITY).resolve().orElse(null);
+            if (zipperCap == null) {
+                return false;
+            }
             Optional<LivingWallClimbing> playerData = LivingWallClimbing.getHandler(player);
             boolean isWallClimbing = playerData.map(LivingWallClimbing::isWallClimbing).orElse(false);
             if (isWallClimbing) stopWallClimbing(player, playerData.get());
