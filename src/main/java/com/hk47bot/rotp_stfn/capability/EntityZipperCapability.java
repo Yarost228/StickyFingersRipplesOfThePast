@@ -143,7 +143,6 @@ public class EntityZipperCapability {
 
     public EntityZipperStorage getOrCreateZipperStorage(Entity target){
         if (storage == null){
-            System.out.println("created storage");
             this.setStorage(new EntityZipperStorage(target.getDisplayName(), target.getUUID()));
         }
         return storage;
