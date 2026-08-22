@@ -56,38 +56,39 @@ public abstract class AbstractBlockStateMixin {
     @Inject(at = @At("HEAD"), method = "getCollisionShape(Lnet/minecraft/world/IBlockReader;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/util/math/shapes/ISelectionContext;)Lnet/minecraft/util/math/shapes/VoxelShape;", cancellable = true)
     private void phaseThroughBlocks(IBlockReader world, BlockPos pos, ISelectionContext context, CallbackInfoReturnable<VoxelShape> info) {
         VoxelShape blockShape = getBlock().getCollisionShape(this.asState(), world, pos, context);
-        try {
-            if (!blockShape.isEmpty() && context instanceof EntitySelectionContext) {
-                Entity entity = context.getEntity();
-                if (getBlock() instanceof StickyFingersZipperBlock
-                        || asState().getDestroySpeed(world, pos) < 0
-                        || isBlockVanillaDoor(world, pos)){
-                    info.setReturnValue(blockShape);
-                }
-                else if (hasZippersAround(pos, world)){
-                    info.setReturnValue(createCollisionAdaptingShape(world, pos));
-                }
-                else if (entity instanceof PlayerEntity){
-                    PlayerEntity player = (PlayerEntity) entity;
-                    boolean isAbove = isAbove(entity, blockShape, pos, false);
-                    boolean doubleShift = player.getCapability(PlayerUtilCapProvider.CAPABILITY).map(
-                            PlayerUtilCap::getDoubleShiftPress).orElse(false);
-                    player.getCapability(EntityZipperCapabilityProvider.CAPABILITY).ifPresent(cap -> {
-                        if (cap.isInGround() && (!isAbove || doubleShift)
-                                && IStandPower.getPlayerStandPower(player).getType() == InitStands.STAND_STICKY_FINGERS.getStandType()
-                                && IStandPower.getPlayerStandPower(player).getResolveLevel() == IStandPower.getPlayerStandPower(player).getMaxResolveLevel()) {
-                            info.setReturnValue(createCollisionAdaptingShape(world, pos));
-                        }
-                    });
-                }
-                else {
-                    info.setReturnValue(blockShape);
-                }
+        if (!blockShape.isEmpty() && context instanceof EntitySelectionContext) {
+            Entity entity = context.getEntity();
+            if (getBlock() instanceof StickyFingersZipperBlock
+                    || asState().getDestroySpeed(world, pos) < 0
+                    || isBlockVanillaDoor(world, pos)){
+                info.setReturnValue(blockShape);
+            }
+            else if (hasZippersAround(pos, world)){
+                info.setReturnValue(createCollisionAdaptingShape(world, pos));
+            }
+            else if (entity instanceof PlayerEntity){
+                PlayerEntity player = (PlayerEntity) entity;
+                boolean isAbove = isAbove(entity, blockShape, pos, false);
+                boolean doubleShift = player.getCapability(PlayerUtilCapProvider.CAPABILITY).map(
+                        PlayerUtilCap::getDoubleShiftPress).orElse(false);
+                player.getCapability(EntityZipperCapabilityProvider.CAPABILITY).ifPresent(cap -> {
+                    if (cap.isInGround() && (!isAbove || doubleShift)
+                            && IStandPower.getPlayerStandPower(player).getType() == InitStands.STAND_STICKY_FINGERS.getStandType()
+                            && IStandPower.getPlayerStandPower(player).getResolveLevel() == IStandPower.getPlayerStandPower(player).getMaxResolveLevel()) {
+                        info.setReturnValue(createCollisionAdaptingShape(world, pos));
+                    }
+                });
+            }
+            else {
+                info.setReturnValue(blockShape);
             }
         }
-        catch (Exception e){
-            info.setReturnValue(blockShape);
-        }
+//        try {
+//
+//        }
+//        catch (Exception e){
+//            info.setReturnValue(blockShape);
+//        }
     }
 
     @Unique

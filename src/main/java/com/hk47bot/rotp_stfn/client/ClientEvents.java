@@ -155,11 +155,31 @@ public class ClientEvents {
                     if (arms != null){
                         arms.visible = !zipperCap.get().noArms();
                     }
-                    head.visible &= zipperCap.get().isHasHead();
-                    leftArm.visible &= !zipperCap.get().isLeftArmBlocked();
-                    rightArm.visible &= !zipperCap.get().isRightArmBlocked();
-                    leftLeg.visible &= !zipperCap.get().isLeftLegBlocked();
-                    rightLeg.visible &= !zipperCap.get().isRightLegBlocked();
+                    head.visible = zipperCap.get().isHasHead();
+                    if (!head.visible){
+                        head.visible = zipperCap.get().isShouldAddHead();
+                        zipperCap.get().setShouldAddHead(false);
+                    }
+                    leftArm.visible = !zipperCap.get().isLeftArmBlocked();
+                    if (!leftArm.visible){
+                        leftArm.visible = zipperCap.get().isShouldAddleftArm();
+                        zipperCap.get().setShouldAddleftArm(false);
+                    }
+                    rightArm.visible = !zipperCap.get().isRightArmBlocked();
+                    if (!rightArm.visible){
+                        rightArm.visible = zipperCap.get().isShouldAddrightArm();
+                        zipperCap.get().setShouldAddrightArm(false);
+                    }
+                    leftLeg.visible = !zipperCap.get().isLeftLegBlocked();
+                    if (!leftLeg.visible){
+                        leftLeg.visible = zipperCap.get().isShouldAddleftLeg();
+                        zipperCap.get().setShouldAddleftLeg(false);
+                    }
+                    rightLeg.visible = !zipperCap.get().isRightLegBlocked();
+                    if (!rightLeg.visible){
+                        rightLeg.visible = zipperCap.get().isShouldAddrightLeg();
+                        zipperCap.get().setShouldAddrightLeg(false);
+                    }
                     if (zipperCap.get().noLegs()){
                         body.y = 6F;
                     }

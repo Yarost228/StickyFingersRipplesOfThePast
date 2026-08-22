@@ -116,6 +116,7 @@ public class EntityZipperCapability {
         if (entity != null) {
             if (!rightLegBlocked && entity.level.isClientSide()) shouldAddrightLeg = true;
             syncData(entity);
+            tryToLieDownOrStandUp(noLegs());
         }
     }
 
@@ -124,6 +125,16 @@ public class EntityZipperCapability {
         if (entity != null) {
             if (!leftLegBlocked && entity.level.isClientSide()) shouldAddleftLeg = true;
             syncData(entity);
+            tryToLieDownOrStandUp(noLegs());
+        }
+    }
+
+    private void tryToLieDownOrStandUp(boolean noLegs){
+        if (entity instanceof PlayerEntity){
+            PlayerEntity player = (PlayerEntity) entity;
+            if (!noLegs){
+//                player.setForcedPose(null);
+            }
         }
     }
 
@@ -185,15 +196,15 @@ public class EntityZipperCapability {
     public void tickLegs() {
         if (noLegs()) {
             entity.setSwimming(true);
-            if (!(entity instanceof PlayerEntity)) {
+//            if (!(entity instanceof PlayerEntity)) {
                 entity.setPose(Pose.SWIMMING);
-            }
-            else {
-                PlayerEntity player = (PlayerEntity) entity;
-                if (player.getForcedPose() == null){
-                    player.setForcedPose(Pose.SWIMMING);
-                }
-            }
+//            }
+//            else {
+//                PlayerEntity player = (PlayerEntity) entity;
+//                if (player.getForcedPose() == null){
+//                    player.setForcedPose(Pose.SWIMMING);
+//                }
+//            }
             entity.addEffect(new EffectInstance(Effects.MOVEMENT_SLOWDOWN, 2, 10, false, false, false));
             entity.setDeltaMovement(entity.getDeltaMovement().x, entity.getDeltaMovement().y > 0 ? entity.getDeltaMovement().y / 2 : entity.getDeltaMovement().y, entity.getDeltaMovement().z);
             if (noArms()) {
@@ -207,7 +218,6 @@ public class EntityZipperCapability {
             if (entity instanceof PlayerEntity) {
                 PlayerEntity player = (PlayerEntity) entity;
                 player.abilities.flying = false;
-                player.setForcedPose(null);
             }
             entity.addEffect(new EffectInstance(Effects.MOVEMENT_SLOWDOWN, 10, 10, false, false, false));
 
@@ -217,7 +227,6 @@ public class EntityZipperCapability {
         else {
             if (entity instanceof PlayerEntity) {
                 PlayerEntity player = (PlayerEntity) entity;
-                player.setForcedPose(null);
             }
         }
     }

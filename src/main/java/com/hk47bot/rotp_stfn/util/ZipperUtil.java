@@ -9,6 +9,8 @@ import net.minecraft.util.math.shapes.ISelectionContext;
 import net.minecraft.util.math.shapes.VoxelShapes;
 import net.minecraft.world.IBlockReader;
 import net.minecraft.world.World;
+import net.minecraft.world.chunk.ChunkStatus;
+import net.minecraft.world.chunk.IChunk;
 
 import java.util.Arrays;
 import java.util.List;
@@ -47,9 +49,15 @@ public class ZipperUtil {
     public static BlockPos getDiagonalNeighbor(Direction direction1, Direction direction2, BlockPos pos){
         return pos.relative(direction1).relative(direction2);
     }
+    @SuppressWarnings("all")
     public static boolean hasZippersAround(BlockPos pos, IBlockReader world){
         for (Direction direction : Direction.values()){
-            if (world instanceof World && !((World) world).hasChunkAt(pos.relative(direction))) return false;
+            if (world instanceof World) {
+                IChunk chunk = ((World) world).getChunk(pos.relative(direction).getX() >> 4, pos.relative(direction).getZ() >> 4, ChunkStatus.FULL, false);
+                if (((World) world).hasChunk(pos.relative(direction).getX() >> 4, pos.relative(direction).getZ() >> 4)) {
+                    continue;
+                }
+            }
             if (world.getBlockState(pos.relative(direction)).getBlock() instanceof StickyFingersZipperBlock
                     && (world.getBlockState(pos.relative(direction)).getValue(StickyFingersZipperBlock.INITIAL_FACING) == direction)
                     && world.getBlockState(pos.relative(direction)).getValue(StickyFingersZipperBlock.OPEN)
@@ -187,6 +195,7 @@ public class ZipperUtil {
     }
 
     public static boolean isBlockFree(IBlockReader world, BlockPos blockPos) {
+        if (!((World) world).hasChunk(blockPos.getX() >> 4, blockPos.getZ() >> 4)) return false;
         return ((world.getBlockState(blockPos).getBlock() instanceof AirBlock
                 || world.getBlockState(blockPos).getMaterial().isReplaceable()
                 || world.getBlockState(blockPos).getBlock().getCollisionShape(world.getBlockState(blockPos), world, blockPos, ISelectionContext.empty()).equals(VoxelShapes.empty()))

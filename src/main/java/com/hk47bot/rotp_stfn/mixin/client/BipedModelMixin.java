@@ -43,8 +43,8 @@ public abstract class BipedModelMixin<T extends LivingEntity> {
         if (!capabilityOpt.isPresent()) return;
         setLayerVisibility(model.head, capabilityOpt.get().isHasHead() || capabilityOpt.get().isShouldAddHead());
         setLayerVisibility(model.hat, capabilityOpt.get().isHasHead());
-        setLayerVisibility(model.leftArm, !capabilityOpt.get().isLeftArmBlocked());
-        setLayerVisibility(model.rightArm, !capabilityOpt.get().isRightArmBlocked());
+        setLayerVisibility(model.leftArm, !capabilityOpt.get().isLeftArmBlocked() && model.leftArm.visible);
+        setLayerVisibility(model.rightArm, !capabilityOpt.get().isRightArmBlocked() && model.rightArm.visible);
         setLayerVisibility(model.leftLeg, !capabilityOpt.get().isLeftLegBlocked());
         setLayerVisibility(model.rightLeg, !capabilityOpt.get().isRightLegBlocked());
         if (model instanceof PlayerModel){
@@ -70,7 +70,7 @@ public abstract class BipedModelMixin<T extends LivingEntity> {
                 break;
             }
         }
-        if (entity.getPose() == Pose.SWIMMING && !(entity instanceof PlayerEntity)){
+        if (entity.getPose() == Pose.SWIMMING && !(entity instanceof PlayerEntity || entity instanceof DrownedEntity)){
             swimOffset(0, 22);
             head.xRot = (headPitch + 45F) * MathUtil.DEG_TO_RAD;
             body.xRot = 90 * MathUtil.DEG_TO_RAD;
@@ -90,7 +90,7 @@ public abstract class BipedModelMixin<T extends LivingEntity> {
     @Unique
     private void setLayerVisibility(ModelRenderer part, boolean visible) {
         if (part != null) {
-//            part.visible = visible;
+            part.visible = visible;
             part.children.forEach(child -> child.visible = visible);
             rotp_stfn_layerMap.forEach((base, list) -> {
                 if (base.equals(part)) {

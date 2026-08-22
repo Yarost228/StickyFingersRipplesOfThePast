@@ -5,6 +5,7 @@ import net.minecraft.entity.Entity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import static com.hk47bot.rotp_stfn.util.ZipperUtil.hasZippersAround;
@@ -24,6 +25,17 @@ public class EntityMixin {
             cir.setReturnValue(false);
         }
     }
+
+    @Inject(method = "updateSwimming", at = @At("TAIL"))
+    private void updateSwimmingIfNoLegs(CallbackInfo ci){
+        Entity thisEntity = ((Entity) (Object) this);
+        thisEntity.getCapability(EntityZipperCapabilityProvider.CAPABILITY).ifPresent(cap -> {
+            if (cap.noLegs()){
+                thisEntity.setSwimming(true);
+            }
+        });
+    }
+
 //    @Inject(method = "getEyePosition", at = @At("HEAD"), cancellable = true)
 //    // FIXME: Есть проблема, что если стенд смотрит на таргет, то он смотрит на голову. А если голова в пизде находиться, то он будет смотреть куда то там анхуй
 //    private void getEyePosition(float partialTicks, CallbackInfoReturnable<Vector3d> cir){

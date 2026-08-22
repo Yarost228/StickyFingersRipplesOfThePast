@@ -1,11 +1,13 @@
 package com.hk47bot.rotp_stfn.block;
 
 import com.github.standobyte.jojo.client.ClientUtil;
+import com.hk47bot.rotp_stfn.RotpStickyFingersAddon;
 import com.hk47bot.rotp_stfn.init.InitBlocks;
 import com.hk47bot.rotp_stfn.init.InitSounds;
 import com.hk47bot.rotp_stfn.tileentities.StickyFingersZipperTileEntity;
 import com.hk47bot.rotp_stfn.util.ZipperUtil;
 import net.minecraft.block.*;
+import net.minecraft.entity.Entity;
 import net.minecraft.fluid.FluidState;
 import net.minecraft.fluid.Fluids;
 import net.minecraft.entity.LivingEntity;
@@ -89,6 +91,11 @@ public class StickyFingersZipperBlock extends SixWayBlock implements IWaterLogga
         return p_204507_1_.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(p_204507_1_);
     }
 
+    @Override
+    public void entityInside(BlockState p_196262_1_, World p_196262_2_, BlockPos p_196262_3_, Entity p_196262_4_) {
+        RotpStickyFingersAddon.getLogger().info("{} in zipper at {}", p_196262_4_, p_196262_3_);
+        super.entityInside(p_196262_1_, p_196262_2_, p_196262_3_, p_196262_4_);
+    }
     @Override
     public VoxelShape getCollisionShape(BlockState state, IBlockReader world, BlockPos pos, ISelectionContext context) {
         return state.getValue(OPEN) ? VoxelShapes.empty() : super.getCollisionShape(state, world, pos, context);

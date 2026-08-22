@@ -40,7 +40,7 @@ public class StickyFingersGetInsideMob extends StandAction {
         }
         float targetVolume = calculateVolume(targetEntity.getDimensions(Pose.STANDING).width, targetEntity.getDimensions(Pose.STANDING).height);
         float userVolume = calculateVolume(user.getDimensions(Pose.STANDING).width, user.getDimensions(Pose.STANDING).height * 0.9f);
-        boolean checkboxes = targetVolume <= userVolume;
+        boolean checkboxes = targetVolume >= userVolume;
 
         if (checkboxes) {
             return ActionConditionResult.POSITIVE;

@@ -79,51 +79,51 @@ public class StickyFingersClimbZipper extends StandAction {
     }
 
     public static boolean travelOnZipper(PlayerEntity player, Vector3d inputVec){
-        boolean isZipperClimbing = player.getCapability(EntityZipperCapabilityProvider.CAPABILITY).map(EntityZipperCapability::isWallClimbing).orElse(false);
-        if (isZipperClimbing){
-            EntityZipperCapability zipperCap = player.getCapability(EntityZipperCapabilityProvider.CAPABILITY).resolve().orElse(null);
-            if (zipperCap == null) {
-                return false;
-            }
-            Optional<LivingWallClimbing> playerData = LivingWallClimbing.getHandler(player);
-            boolean isWallClimbing = playerData.map(LivingWallClimbing::isWallClimbing).orElse(false);
-            if (isWallClimbing) stopWallClimbing(player, playerData.get());
-            player.fallDistance = 0;
-            if (player.isLocalPlayer()) {
-                AxisAlignedBB axisalignedbb = player.getBoundingBox();
-                BlockPos blockpos = new BlockPos(axisalignedbb.minX + 0.001D, axisalignedbb.minY + 0.001D, axisalignedbb.minZ + 0.001D);
-                BlockPos blockpos1 = new BlockPos(axisalignedbb.maxX - 0.001D, (axisalignedbb.maxY - 0.001D) - (0.5 * axisalignedbb.getYsize()), axisalignedbb.maxZ - 0.001D);
-                BlockPos.Mutable blockpos$mutable = new BlockPos.Mutable();
-                if (player.level.hasChunksAt(blockpos, blockpos1)) {
-                    for (int i = blockpos.getX(); i <= blockpos1.getX(); ++i) {
-                        for (int j = blockpos.getY(); j <= blockpos1.getY(); ++j) {
-                            for (int k = blockpos.getZ(); k <= blockpos1.getZ(); ++k) {
-                                blockpos$mutable.set(i, j, k);
-                                if (!ZipperUtil.isBlockZipper(player.level, blockpos$mutable)){
-                                    stopZipperClimbing(player, zipperCap);
-                                    return false;
+        EntityZipperCapability zipperCap = player.getCapability(EntityZipperCapabilityProvider.CAPABILITY).resolve().orElse(null);
+        if (zipperCap != null){
+            boolean isZipperClimbing = player.getCapability(EntityZipperCapabilityProvider.CAPABILITY).map(EntityZipperCapability::isWallClimbing).orElse(false);
+            if (isZipperClimbing){
+                Optional<LivingWallClimbing> playerData = LivingWallClimbing.getHandler(player);
+                boolean isWallClimbing = playerData.map(LivingWallClimbing::isWallClimbing).orElse(false);
+                if (isWallClimbing) stopWallClimbing(player, playerData.get());
+                player.fallDistance = 0;
+                if (player.isLocalPlayer()) {
+                    AxisAlignedBB axisalignedbb = player.getBoundingBox();
+                    BlockPos blockpos = new BlockPos(axisalignedbb.minX + 0.001D, axisalignedbb.minY + 0.001D, axisalignedbb.minZ + 0.001D);
+                    BlockPos blockpos1 = new BlockPos(axisalignedbb.maxX - 0.001D, (axisalignedbb.maxY - 0.001D) - (0.5 * axisalignedbb.getYsize()), axisalignedbb.maxZ - 0.001D);
+                    BlockPos.Mutable blockpos$mutable = new BlockPos.Mutable();
+                    if (player.level.hasChunksAt(blockpos, blockpos1)) {
+                        for (int i = blockpos.getX(); i <= blockpos1.getX(); ++i) {
+                            for (int j = blockpos.getY(); j <= blockpos1.getY(); ++j) {
+                                for (int k = blockpos.getZ(); k <= blockpos1.getZ(); ++k) {
+                                    blockpos$mutable.set(i, j, k);
+                                    if (!ZipperUtil.isBlockZipper(player.level, blockpos$mutable)){
+                                        stopZipperClimbing(player, zipperCap);
+                                        return false;
+                                    }
                                 }
                             }
                         }
                     }
+                    Vector3d movement = new Vector3d(0, inputVec.z * 0.5d, 0);
+                    if (movement.lengthSqr() > 1) {
+                        movement = movement.normalize();
+                    }
+                    ClientPlayerEntity clientPlayer = (ClientPlayerEntity) player;
+                    boolean isJumping = clientPlayer.input.jumping;
+                    boolean standOnGround = player.isOnGround() && player.zza < 0;
+                    if (standOnGround || isJumping) {
+                        stopZipperClimbing(player, zipperCap);
+                        return false;
+                    }
+                    player.setDeltaMovement(movement);
+                    player.move(MoverType.SELF, player.getDeltaMovement());
+                    player.calculateEntityAnimation(player, false);
+                    return true;
                 }
-                Vector3d movement = new Vector3d(0, inputVec.z * 0.5d, 0);
-                if (movement.lengthSqr() > 1) {
-                    movement = movement.normalize();
-                }
-                ClientPlayerEntity clientPlayer = (ClientPlayerEntity) player;
-                boolean isJumping = clientPlayer.input.jumping;
-                boolean standOnGround = player.isOnGround() && player.zza < 0;
-                if (standOnGround || isJumping) {
-                    stopZipperClimbing(player, zipperCap);
-                    return false;
-                }
-                player.setDeltaMovement(movement);
-                player.move(MoverType.SELF, player.getDeltaMovement());
-                player.calculateEntityAnimation(player, false);
-                return true;
             }
         }
+
         return false;
     }
 
